@@ -18,5 +18,3 @@ View your app in AI Studio: https://ai.studio/apps/5a3e2a98-f5fc-41a3-87fe-6ae45
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
-# PRIO
-An AI Priority Scheduler

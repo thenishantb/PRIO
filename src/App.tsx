@@ -47,14 +47,14 @@ export default function App() {
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
+    if (hour < 17) return 'Good afternoon';
     return 'Good evening';
   };
 
   const getSyncButtonText = () => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Run Morning Sync';
-    if (hour < 18) return 'Run Afternoon Sync';
+    if (hour < 17) return 'Run Afternoon Sync';
     return 'Run Evening Sync';
   };
 
@@ -550,7 +550,16 @@ export default function App() {
             onClose={() => setSelectedTask(null)}
             onAddSubtask={addSubtask}
             onToggleSubtask={toggleSubtask}
-            onGenerateBreakdown={generateBreakdown}
+            onGenerateBreakdown={async (taskId) => {
+              setIsAIWorking(true);
+              try {
+                await generateBreakdown(taskId);
+              } catch (err) {
+                console.error("Failed to generate breakdown:", err);
+              } finally {
+                setIsAIWorking(false);
+              }
+            }}
             onUpdateTask={updateTask}
             isAIWorking={isAIWorking}
           />

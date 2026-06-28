@@ -64,7 +64,7 @@ function getAI(): GoogleGenAI {
 
 // Call Gemini Helper with exponential backoff and fallback models
 async function callGeminiJSON(systemInstruction: string, prompt: string, schema: any) {
-  const modelsToTry = ["gemini-3.5-flash", "gemini-3.1-flash-lite"];
+  const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"];
   let lastError: any = null;
 
   for (const modelName of modelsToTry) {
@@ -927,22 +927,23 @@ Also provide specific planning tips and calculate a safe ISO start date/time so 
     const idx = db.tasks.findIndex((t: any) => t.id === task.id);
     if (idx !== -1) {
       db.tasks[idx].aiBreakdown = result;
-      // Also automatically populate tasks's subtask list if empty
-      if (db.tasks[idx].subtasks.length === 0) {
-        db.tasks[idx].subtasks = result.subtasks.map((st: any, index: number) => ({
-          id: `sub_gen_${Date.now()}_${index}`,
-          taskId: task.id,
-          title: st.title,
-          isCompleted: false,
-          order: st.order
-        }));
+      if (!db.tasks[idx].subtasks) {
+        db.tasks[idx].subtasks = [];
       }
+      db.tasks[idx].subtasks = result.subtasks.map((st: any, index: number) => ({
+        id: `sub_gen_${Date.now()}_${index}`,
+        taskId: task.id,
+        title: st.title,
+        isCompleted: false,
+        order: st.order || (index + 1)
+      }));
       db.tasks[idx].updatedAt = new Date().toISOString();
       saveDB(db);
     }
 
     res.json(result);
   } catch (err: any) {
+    console.error("Task breakdown generation failed, using fallback:", err);
     // Fallback subtasks
     const fallback = {
       subtasks: [
@@ -954,6 +955,24 @@ Also provide specific planning tips and calculate a safe ISO start date/time so 
       startBy: new Date(new Date().getTime() + 2 * 3600000).toISOString(),
       tips: ["Start with high energy parts first.", "Use pomodoro blocks of 25 minutes."]
     };
+
+    const idx = db.tasks.findIndex((t: any) => t.id === task.id);
+    if (idx !== -1) {
+      db.tasks[idx].aiBreakdown = fallback;
+      if (!db.tasks[idx].subtasks) {
+        db.tasks[idx].subtasks = [];
+      }
+      db.tasks[idx].subtasks = fallback.subtasks.map((st: any, index: number) => ({
+        id: `sub_gen_${Date.now()}_${index}`,
+        taskId: task.id,
+        title: st.title,
+        isCompleted: false,
+        order: st.order
+      }));
+      db.tasks[idx].updatedAt = new Date().toISOString();
+      saveDB(db);
+    }
+
     res.json({ ...fallback, error: err.message });
   }
 });
