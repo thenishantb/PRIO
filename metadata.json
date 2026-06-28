@@ -1,0 +1,6 @@
+{
+  "name": "PRIO",
+  "description": "An AI-powered, proactive task companion that plans, prioritizes, and breaks down deadlines to ensure work is completed on time.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

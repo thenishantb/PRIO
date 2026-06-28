@@ -1,0 +1,229 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "email": "nishantbommathiofficial@gmail.com",
+      "name": "Nishant",
+      "timezone": "Asia/Kolkata",
+      "workingHoursStart": 9,
+      "workingHoursEnd": 18,
+      "productivityScore": 84,
+      "createdAt": "2026-06-25T07:00:00Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "userId": "u1",
+      "title": "Machine Learning Model Training",
+      "description": "Train and evaluate the LSTM classifier for sequence prediction assignment.",
+      "category": "assignment",
+      "priority": "HIGH",
+      "status": "IN_PROGRESS",
+      "deadline": "2026-06-29T18:00:00Z",
+      "estimatedMinutes": 180,
+      "actualMinutes": 45,
+      "tags": ["Machine Learning", "Python", "Academic"],
+      "aiRiskScore": 0.35,
+      "aiBreakdown": {
+        "subtasks": [
+          { "title": "Data preprocessing and tokenization", "estimatedMinutes": 30, "order": 1 },
+          { "title": "Implement LSTM network structure in PyTorch", "estimatedMinutes": 60, "order": 2 },
+          { "title": "Train model and plot loss curves", "estimatedMinutes": 60, "order": 3 },
+          { "title": "Write report with performance tables", "estimatedMinutes": 30, "order": 4 }
+        ],
+        "totalEstimatedMinutes": 180,
+        "startBy": "2026-06-28T14:00:00Z",
+        "tips": [
+          "Colab is highly recommended for faster training times.",
+          "Keep batch size smaller to prevent memory issues with long sequences."
+        ]
+      },
+      "createdAt": "2026-06-25T09:00:00Z",
+      "updatedAt": "2026-06-27T01:30:00Z",
+      "subtasks": [
+        { "id": "sub1", "taskId": "t1", "title": "Data preprocessing and tokenization", "isCompleted": true, "order": 1 },
+        { "id": "sub2", "taskId": "t1", "title": "Implement LSTM network structure in PyTorch", "isCompleted": false, "order": 2 },
+        { "id": "sub3", "taskId": "t1", "title": "Train model and plot loss curves", "isCompleted": false, "order": 3 },
+        { "id": "sub4", "taskId": "t1", "title": "Write report with performance tables", "isCompleted": false, "order": 4 }
+      ],
+      "reminders": [
+        {
+          "id": "rem1",
+          "taskId": "t1",
+          "userId": "u1",
+          "triggerAt": "2026-06-28T10:00:00Z",
+          "type": "IN_APP",
+          "message": "AI advice: Your study speed for PyTorch is average. You should start sequence training by 2PM tomorrow to hit the 6PM deadline.",
+          "sent": false
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "userId": "u1",
+      "title": "Physics II electromagnetism Prep",
+      "description": "Revise Faraday's law and Maxwell equations for tomorrow morning's pop quiz.",
+      "category": "exam",
+      "priority": "CRITICAL",
+      "status": "PENDING",
+      "deadline": "2026-06-27T10:00:00Z",
+      "estimatedMinutes": 120,
+      "actualMinutes": 0,
+      "tags": ["Physics", "Exam Prep", "Academic"],
+      "aiRiskScore": 0.85,
+      "aiBreakdown": {
+        "subtasks": [
+          { "title": "Review lecture 12 notes on Faraday induction", "estimatedMinutes": 30, "order": 1 },
+          { "title": "Solve 5 textbook problems on self-inductance", "estimatedMinutes": 60, "order": 2 },
+          { "title": "Formulate cheat sheet for Maxwell relations", "estimatedMinutes": 30, "order": 3 }
+        ],
+        "totalEstimatedMinutes": 120,
+        "startBy": "2026-06-27T04:00:00Z",
+        "tips": [
+          "Understand the physical direction of current via Lenz's Law; that is 80% of common errors."
+        ]
+      },
+      "createdAt": "2026-06-26T14:00:00Z",
+      "updatedAt": "2026-06-26T14:00:00Z",
+      "subtasks": [
+        { "id": "sub5", "taskId": "t2", "title": "Review lecture 12 notes on Faraday induction", "isCompleted": false, "order": 1 },
+        { "id": "sub6", "taskId": "t2", "title": "Solve 5 textbook problems on self-inductance", "isCompleted": false, "order": 2 },
+        { "id": "sub7", "taskId": "t2", "title": "Formulate cheat sheet for Maxwell relations", "isCompleted": false, "order": 3 }
+      ],
+      "reminders": [
+        {
+          "id": "rem2",
+          "taskId": "t2",
+          "userId": "u1",
+          "triggerAt": "2026-06-27T03:00:00Z",
+          "type": "PUSH",
+          "message": "Physics exam prep alert: Only 8 hours left! Based on your usual study time, you need 2 focus blocks of 60 minutes. Start Faraday's law practice immediately.",
+          "sent": false
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "userId": "u1",
+      "title": "Settle Electricity Bill",
+      "description": "Pay the monthly Bescom electricity invoice before late fees hit.",
+      "category": "payment",
+      "priority": "MEDIUM",
+      "status": "PENDING",
+      "deadline": "2026-06-28T23:59:00Z",
+      "estimatedMinutes": 15,
+      "actualMinutes": 0,
+      "tags": ["Finance", "Utilities", "Adulting"],
+      "aiRiskScore": 0.12,
+      "createdAt": "2026-06-26T10:00:00Z",
+      "updatedAt": "2026-06-26T10:00:00Z",
+      "subtasks": [],
+      "reminders": []
+    },
+    {
+      "id": "t4",
+      "userId": "u1",
+      "title": "Polish Client Pitch Deck",
+      "description": "Refine the slides for the operational scaling proposal with visual metric charts.",
+      "category": "meeting",
+      "priority": "HIGH",
+      "status": "COMPLETED",
+      "deadline": "2026-06-26T17:00:00Z",
+      "estimatedMinutes": 90,
+      "actualMinutes": 105,
+      "tags": ["Work", "Design", "Pitch"],
+      "aiRiskScore": 0,
+      "completedAt": "2026-06-26T16:45:00Z",
+      "createdAt": "2026-06-25T11:00:00Z",
+      "updatedAt": "2026-06-26T16:45:00Z",
+      "subtasks": [],
+      "reminders": []
+    }
+  ],
+  "habits": [
+    {
+      "id": "h1",
+      "userId": "u1",
+      "name": "Diaphragmatic Deep Breathing",
+      "description": "5-minute guided lung stretch to improve oxygen flow and clear cognitive fog.",
+      "frequency": "DAILY",
+      "targetCount": 1,
+      "currentStreak": 6,
+      "longestStreak": 14,
+      "color": "#06B6D4",
+      "icon": "Brain",
+      "createdAt": "2026-06-20T08:00:00Z"
+    },
+    {
+      "id": "h2",
+      "userId": "u1",
+      "name": "LeetCode Daily Focus Block",
+      "description": "Solve one easy/medium recursion or dynamic programming problem.",
+      "frequency": "DAILY",
+      "targetCount": 1,
+      "currentStreak": 4,
+      "longestStreak": 9,
+      "color": "#7C3AED",
+      "icon": "Code",
+      "createdAt": "2026-06-22T09:00:00Z"
+    }
+  ],
+  "habitLogs": [
+    {
+      "id": "hl1",
+      "habitId": "h1",
+      "userId": "u1",
+      "completedAt": "2026-06-26T08:15:00Z",
+      "note": "Felt deeply centered."
+    },
+    {
+      "id": "hl2",
+      "habitId": "h2",
+      "userId": "u1",
+      "completedAt": "2026-06-26T10:30:00Z",
+      "note": "Solved DP problem on knapsack."
+    }
+  ],
+  "conversations": [
+    {
+      "id": "c1",
+      "userId": "u1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I have so many assignments due soon and I feel overwhelmed. What should I prioritize?",
+          "timestamp": "2026-06-26T15:00:00Z"
+        },
+        {
+          "role": "model",
+          "content": "I understand how overwhelming that can be, Nishant. Let's look at your deadlines. Your absolute highest risk right now is your Physics II exam, which is tomorrow morning and you haven't started. Your Machine Learning model training is due Sunday, so we have some time. Let's schedule a 2-hour physics revision focus session tonight, and we'll break it down into Faraday's law and textbook practice.",
+          "timestamp": "2026-06-26T15:01:00Z"
+        }
+      ],
+      "context": "task_planning",
+      "createdAt": "2026-06-26T15:00:00Z",
+      "updatedAt": "2026-06-26T15:01:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "userId": "u1",
+      "title": "🚨 High Deadline Risk Alert",
+      "body": "Your Physics II Prep is due in less than 8 hours! Start reviewing lecture 12 induction now.",
+      "type": "deadline_warning",
+      "isRead": false,
+      "createdAt": "2026-06-27T01:00:00Z"
+    },
+    {
+      "id": "n2",
+      "userId": "u1",
+      "title": "🧠 AI Productivity Insight",
+      "body": "Nishant, you complete 40% more tasks when you work in the mornings between 9 AM and 11 AM. Try scheduling your ML assignment review block tomorrow at 9 AM.",
+      "type": "ai_suggestion",
+      "isRead": false,
+      "createdAt": "2026-06-26T07:30:00Z"
+    }
+  ]
+}
